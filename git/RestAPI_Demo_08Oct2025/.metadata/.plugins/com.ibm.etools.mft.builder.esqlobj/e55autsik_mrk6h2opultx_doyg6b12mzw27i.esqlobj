@@ -1,0 +1,13 @@
+CREATE PROCEDURE INSERTRECORD(IN ref REFERENCE)
+	BEGIN
+		    INSERT INTO Database.employee (
+		      employeeId,
+		      Name,
+		      Department
+		    )
+		    VALUES (
+		      ref.EmployeeId,
+		      ref.Name,
+		      ref.Department
+		    );		
+	END;

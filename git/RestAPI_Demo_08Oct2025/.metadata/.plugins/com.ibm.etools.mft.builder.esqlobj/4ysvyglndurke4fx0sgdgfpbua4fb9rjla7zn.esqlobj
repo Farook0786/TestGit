@@ -1,0 +1,5 @@
+CREATE PROCEDURE LogMSG(In msg CHARACTER) BEGIN
+    	SET OutputRoot.BLOB.BLOB = CAST ( '[ ' || CurTimeStamp || '[ Employee DATA ]' || msg AS BLOB CCSID InputRoot.Properties.CodedCharSetId);
+    	PROPAGATE TO LABEL 'LOG';
+    	
+    	END;

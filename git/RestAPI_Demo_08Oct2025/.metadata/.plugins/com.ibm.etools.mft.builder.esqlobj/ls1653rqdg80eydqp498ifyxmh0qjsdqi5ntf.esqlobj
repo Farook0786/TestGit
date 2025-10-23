@@ -1,0 +1,84 @@
+CREATE COMPUTE MODULE TeamAwardsNominate_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		-- CALL CopyMessageHeaders();
+		-- CALL CopyEntireMessage();
+		DECLARE StrNow CHAR;
+		SET StrNow = CAST(CURRENT_TIMESTAMP AS CHARACTER FORMAT 'MMddyyyy');
+		SET Environment.Variables.CSVFileName = 'TeamAwardsNominate_' || StrNow || '.csv';
+		
+		CALL LogMSG('Started creating CSV file = ' || Environment.Variables.CSVFileName );
+		
+		DECLARE outRef REFERENCE TO OutputRoot;
+		CREATE FIELD OutputRoot.DFDL.TeamAwardsCSVmodel AS outRef;
+		
+		SET outRef.header.EmpID = 'TeamAwards Emp ID';	
+		SET outRef.header.UnqID = 'Empl Unq ID';		
+		SET outRef.header.Status = 'Status';
+		
+		
+		SET Environment.File.Record[] = PASSTHRU(SELECT employeeId, Id, Status FROM Database.employee);
+		
+		
+		DECLARE inRefRecord REFERENCE TO Environment.File.Record[1];
+		DECLARE inRefCount INTEGER 1;
+		DECLARE recordCount INTEGER;
+		
+		SET recordCount = CARDINALITY(Environment.File.Record[]);
+		SET Environment.Variable.recordCount = recordCount;
+		
+		WHILE LASTMOVE(inRefRecord) DO
+			DECLARE LEN INTEGER 0;
+			DECLARE empID CHARACTER ;
+			SET empID = inRefRecord.employeeId;
+		IF ((SUBSTRING(empID FROM 1 FOR 3)) = '004') THEN
+			SET LEN = LENGTH(empID);
+			SET inRefRecord.employeeId = SUBSTRING(empID FROM 3 FOR LEN-2);
+		END IF;
+		SET outRef.record[inRefCOunt].EmpID = inRefRecord.employeeId;
+		SET outRef.record[inRefCOunt].UnqID = inRefRecord.Id;
+		SET outRef.record[inRefCOunt].Status = inRefRecord.Status;
+		SET inRefCount = inRefCount + 1;
+		MOVE inRefRecord NEXTSIBLING REPEAT TYPE NAME;
+		END WHILE;
+		SET Environment.DFDL = outRef;
+		
+		IF (Environment.Variable.recordCount = 0) THEN
+			CALL LogMSG('NO records is ferched from database to generate the file');
+		ELSE
+		
+		CALL LogMSG('Ended creating CSV file = ' || Environment.Variables.CSVFileName || ' with records ' || CAST (recordCount AS CHARACTER)) ;
+		
+		END IF;
+		RETURN TRUE;
+		
+	END;
+
+    CREATE PROCEDURE LogMSG(In msg CHARACTER) BEGIN
+    	
+    	DECLARE CR CHAR CAST(CAST('X''0A''' AS BLOB) AS CHAR CCSID 1208);
+    	DECLARE CurTimeStamp CHARACTER CAST(CURRENT_TIMESTAMP AS CHARACTER FORMAT 'yyyy-mm-dd.HH.mm.ssSSS');
+--    	SET OutputRoot.BLOB.BLOB = CAST ('[' || CurTimeStamp || '] [ Employee DATA ] ' 
+--    	|| msg AS BLOB CCSID InputRoot.Properties.CodedCharSetId);
+		DECLARE logText CHARACTER;
+
+		SET logText = '[' || CurTimeStamp || '] [TeamAwards] ' || msg || CR;
+
+		SET OutputRoot.XMLNSC.LOG = CAST(logText AS CHARACTER);
+    	PROPAGATE TO LABEL 'LOG';
+    	END;
+    	
+	CREATE PROCEDURE CopyMessageHeaders() BEGIN
+		DECLARE I INTEGER 1;
+		DECLARE J INTEGER;
+		SET J = CARDINALITY(InputRoot.*[]);
+		WHILE I < J DO
+			SET OutputRoot.*[I] = InputRoot.*[I];
+			SET I = I + 1;
+		END WHILE;
+	END;
+
+	CREATE PROCEDURE CopyEntireMessage() BEGIN
+		SET OutputRoot = InputRoot;
+	END;
+END MODULE;

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><Broker>
+<CompiledMessageFlow name="Common_Lib.Common_Errorhandling" type="subflow">
+<ConfigurableProperty override="EMPDB" uri="Common_Lib.Common_Errorhandling#Compute.dataSource"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#Compute.connectDatasourceBeforeFlowStarts"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#Compute.validateMaster"/>
+<ConfigurableProperty override="EMPDB" uri="Common_Lib.Common_Errorhandling#ExtractException.dataSource"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#ExtractException.connectDatasourceBeforeFlowStarts"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#ExtractException.validateMaster"/>
+<ConfigurableProperty override="EMPDB" uri="Common_Lib.Common_Errorhandling#Compute2.dataSource"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#Compute2.connectDatasourceBeforeFlowStarts"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#Compute2.validateMaster"/>
+<ConfigurableProperty override="TEAMAWARDS.ERROR" uri="Common_Lib.Common_Errorhandling#MQ Output.queueName"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.connection"/>
+<ConfigurableProperty override="TeamAwards" uri="Common_Lib.Common_Errorhandling#MQ Output.destinationQueueManagerName"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.queueManagerHostname"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.listenerPortNumber"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.channelName"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.securityIdentity"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.useSSL"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.SSLPeerName"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.SSLCipherSpec"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.queueManagerName"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.replyToQMgr"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.replyToQ"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.validateMaster"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.securityProfileName"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.policyUrl"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.AddRequestToGroup"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.GroupRequestFolderName"/>
+<ConfigurableProperty uri="Common_Lib.Common_Errorhandling#MQ Output.GroupRequestTimeout"/>
+</CompiledMessageFlow>
+</Broker>

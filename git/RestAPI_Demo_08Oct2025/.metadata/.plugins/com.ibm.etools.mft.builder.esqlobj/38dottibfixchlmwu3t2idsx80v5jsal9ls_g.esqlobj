@@ -1,0 +1,18 @@
+/*EATE FUNCTION Main() RETURNS BOOLE*/
+	BEGIN
+		 CALL CopyMessageHeaders();
+		-- CALL CopyEntireMessage();
+		DECLARE ref REFERENCE TO InputRoot.XMLNSC.Employees.Employee[1];
+		WHILE LASTMOVE(ref) =  True Do
+			
+		INSERT INTO DATABASE.employee (
+		employeeId,
+		Name,
+		Department )
+		Values (
+		ref.EmployeeId,
+		ref.Name,
+		ref.Department)
+		Move NEXTSIBLING REPEAT TYPE NAME;
+		END;
+		RETURN TRUE;

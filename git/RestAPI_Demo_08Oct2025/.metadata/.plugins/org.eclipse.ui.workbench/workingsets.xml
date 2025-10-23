@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workingSetManager>
+<workingSet editPageId="com.ibm.etools.mft.navigator.BrokerWorkingSet.AppLib" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1760723350947_1" label="[TeamAwards]" name="[TeamAwards]">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/TeamAwards" type="4"/>
+</workingSet>
+<workingSet editPageId="com.ibm.etools.mft.navigator.BrokerWorkingSet.AppLib" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1761118018501_2" label="[TeamAwardNomination]" name="[TeamAwardNomination]">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/TeamAwardNomination" type="4"/>
+</workingSet>
+<workingSet editPageId="com.ibm.etools.mft.navigator.BrokerWorkingSet.AppLib" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1761119353610_3" label="[Common_Lib]" name="[Common_Lib]">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Common_Lib" type="4"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1759935736918_0" label="Window Working Set" name="Aggregate for window 1759935736918"/>
+</workingSetManager>

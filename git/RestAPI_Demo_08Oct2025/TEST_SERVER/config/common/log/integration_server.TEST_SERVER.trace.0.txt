@@ -1,0 +1,28 @@
+
+====== Starting plaintext trace (process ID 31012 - integration_server.TEST_SERVER) ======
+=== Build ib000-L200528.17347 (S000-L200527.16701) - IBM App Connect Enterprise 11.0.0.9 ===
+=== Platform Windows 10 Home Single Language / AMD64 / 6.3 build 26100  ===
+=== Timestamps are formatted in local time, 330 minutes past GMT. ===
+=== Time now 2025-10-18 16:07:18.387946 ===
+
+
+====== Starting plaintext trace (process ID 16008 - integration_server.TEST_SERVER) ======
+=== Build ib000-L200528.17347 (S000-L200527.16701) - IBM App Connect Enterprise 11.0.0.9 ===
+=== Platform Windows 10 Home Single Language / AMD64 / 6.3 build 26100  ===
+=== Timestamps are formatted in local time, 330 minutes past GMT. ===
+=== Time now 2025-10-19 22:47:06.024056 ===
+
+
+====== Starting plaintext trace (process ID 28240 - integration_server.TEST_SERVER) ======
+=== Build ib000-L200528.17347 (S000-L200527.16701) - IBM App Connect Enterprise 11.0.0.9 ===
+=== Platform Windows 10 Home Single Language / AMD64 / 6.3 build 26200  ===
+=== Timestamps are formatted in local time, 330 minutes past GMT. ===
+=== Time now 2025-10-21 16:47:38.914256 ===
+
+
+====== Starting plaintext trace (process ID 3864 - integration_server.TEST_SERVER) ======
+=== Build ib000-L200528.17347 (S000-L200527.16701) - IBM App Connect Enterprise 11.0.0.9 ===
+=== Platform Windows 10 Home Single Language / AMD64 / 6.3 build 26200  ===
+=== Timestamps are formatted in local time, 330 minutes past GMT. ===
+=== Time now 2025-10-22 11:29:48.789164 ===
+

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<deploy:Deploy xmlns:deploy="http://www.ibm.com/xmlns/prod/wmb/deploy/6.0.0" overrideConfigurableProperties="false" includeESQL="false">
+  <deployables>
+    <deployable deployed="true" barResourceTimeStamp="1761130705431" workspaceResource="/TeamAwardNomination/IBMdefined/CommaSeparatedFormat.xsd">
+      <deployableStatus code="0" key="DEPLOYABLE_LAST_COMPILE_STATUS" message="&#xA;Processing file TeamAwardNomination\IBMdefined\CommaSeparatedFormat.xsd.&#xA;Successfully added file TeamAwardNomination\IBMdefined\CommaSeparatedFormat.xsd to BAR file.&#xA;" severity="0"/>
+      <barEntry name="IBMdefined\CommaSeparatedFormat.xsd"/>
+    </deployable>
+    <deployable deployed="true" barResourceTimeStamp="1761137571330" workspaceResource="/TeamAwardNomination/TeamAwardsCSVmodel.xsd">
+      <deployableStatus code="0" key="DEPLOYABLE_LAST_COMPILE_STATUS" message="&#xA;Processing file TeamAwardNomination\TeamAwardsCSVmodel.xsd.&#xA;Successfully added file TeamAwardNomination\TeamAwardsCSVmodel.xsd to BAR file.&#xA;" severity="0"/>
+      <barEntry name="TeamAwardsCSVmodel.xsd"/>
+    </deployable>
+    <deployable deployed="true" barResourceTimeStamp="1761149202069" workspaceResource="/TeamAwardNomination/TeamAwardsNominate.msgflow">
+      <deployableStatus code="0" key="DEPLOYABLE_LAST_COMPILE_STATUS" message="&#xA;Processing file TeamAwardNomination\TeamAwardsNominate.msgflow.&#xA;Successfully added file TeamAwardNomination\TeamAwardsNominate.msgflow to BAR file.&#xA;" severity="0"/>
+      <barEntry name="TeamAwardsNominate.msgflow"/>
+    </deployable>
+    <deployable deployed="true" barResourceTimeStamp="1761150180440" workspaceResource="/TeamAwardNomination/TeamAwardsNominate_Compute.esql">
+      <deployableStatus code="0" key="DEPLOYABLE_LAST_COMPILE_STATUS" message="&#xA;Processing file TeamAwardNomination\TeamAwardsNominate_Compute.esql.&#xA;Successfully added file TeamAwardNomination\TeamAwardsNominate_Compute.esql to BAR file.&#xA;" severity="0"/>
+      <barEntry name="TeamAwardsNominate_Compute.esql"/>
+    </deployable>
+    <deployable deployed="true" barResourceTimeStamp="1761120073253" workspaceResource="/TeamAwardNomination/application.descriptor">
+      <deployableStatus code="0" key="DEPLOYABLE_LAST_COMPILE_STATUS" message="&#xA;Processing file TeamAwardNomination\application.descriptor.&#xA;Successfully added file TeamAwardNomination\application.descriptor to BAR file.&#xA;Elapsed time: 0 second(s).&#xA;&#xA;Successfully added file TeamAwardNomination\application.descriptor to BAR file.&#xA;" severity="0"/>
+      <barEntry name="application.descriptor"/>
+    </deployable>
+  </deployables>
+</deploy:Deploy>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><MessageBroker name="TeamAwardNomination">
+  <XSDCollection href="platform:/resource/TeamAwardNomination/IBMdefined/CommaSeparatedFormat.xsd" prefix="tns" targetNamespace="http://www.ibm.com/dfdl/CommaSeparatedFormat"/>
+  <XSDCollection href="platform:/resource/TeamAwardNomination/TeamAwardsCSVmodel.xsd" prefix="" targetNamespace="">
+    <import name="IBMdefined/CommaSeparatedFormat.xsd" targetNamespace="http://www.ibm.com/dfdl/CommaSeparatedFormat"/>
+    <element href="platform:/resource/TeamAwardNomination/TeamAwardsCSVmodel.xsd#//TeamAwardsCSVmodel;XSDElementDeclaration" name="TeamAwardsCSVmodel"/>
+  </XSDCollection>
+</MessageBroker>

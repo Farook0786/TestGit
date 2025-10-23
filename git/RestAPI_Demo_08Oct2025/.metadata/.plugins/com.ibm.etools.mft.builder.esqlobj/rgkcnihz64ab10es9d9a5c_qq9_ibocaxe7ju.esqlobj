@@ -1,0 +1,51 @@
+/*EATE FUNCTION Main() RETURNS BOOLE*/
+	BEGIN
+		-- CALL CopyMessageHeaders();
+		-- CALL CopyEntireMessage();
+		DECLARE StrNow CHAR;
+		SET StrNow = CAST(CURRENT_TIMESTAMP AS CHARACTER FORMAT 'MMddyyyy');
+		SET Environment.Variables.CSVFileName = 'TeamAwardsNominate_' || StrNow || '.csv';
+		
+		CALL LogMSG('Started creating CSV file = ' || Environment.Variables.CSVFileName );
+		
+		DECLARE outRef REFERENCE TO OutputRoot;
+		CREATE FIELD OutputRoot.DFDL.TeamAwardsCSVmodel AS outRef;
+		
+		SET outRef.header.EmpID = 'TeamAwards Emp ID';	
+		SET outRef.header.UnqID = 'Empl Unq ID';		
+		SET outRef.header.Status = 'Status';
+		
+		
+		SET Environment.Variables.emp[] = SELECT emp.employeeId, emp.Id, emp.Status FROM Database.employee;
+		
+		RETURN TRUE;
+		
+	END;
+
+    CREATE PROCEDURE LogMSG(In msg CHARACTER) BEGIN
+    	
+    	DECLARE CR CHAR CAST(CAST('X''0A''' AS BLOB) AS CHAR CCSID 1208);
+    	DECLARE CurTimeStamp CHARACTER CAST(CURRENT_TIMESTAMP AS CHARACTER FORMAT 'yyyy-mm-dd.HH.mm.ssSSS');
+--    	SET OutputRoot.BLOB.BLOB = CAST ('[' || CurTimeStamp || '] [ Employee DATA ] ' 
+--    	|| msg AS BLOB CCSID InputRoot.Properties.CodedCharSetId);
+		DECLARE logText CHARACTER;
+
+		SET logText = '[' || CurTimeStamp || '] [TeamAwards] ' || msg || CR;
+
+		SET OutputRoot.XMLNSC.LOG = CAST(logText AS CHARACTER);
+    	PROPAGATE TO LABEL 'LOG';
+    	END;
+    	
+	CREATE PROCEDURE CopyMessageHeaders() BEGIN
+		DECLARE I INTEGER 1;
+		DECLARE J INTEGER;
+		SET J = CARDINALITY(InputRoot.*[]);
+		WHILE I < J DO
+			SET OutputRoot.*[I] = InputRoot.*[I];
+			SET I = I + 1;
+		END WHILE;
+	END;
+
+	CREATE PROCEDURE CopyEntireMessage() BEGIN
+		SET OutputRoot = InputRoot;
+	END;

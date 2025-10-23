@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><Broker>
+<CompiledApplication>
+<ConfigurableProperty uri="startMode"/>
+</CompiledApplication>
+<CompiledMessageFlow name="TeamAwards">
+<ConfigurableProperty uri="TeamAwards#additionalInstances"/>
+<ConfigurableProperty uri="TeamAwards#notificationThresholdMsgsPerSec"/>
+<ConfigurableProperty uri="TeamAwards#maximumRateMsgsPerSec"/>
+<ConfigurableProperty uri="TeamAwards#processingTimeoutSec"/>
+<ConfigurableProperty uri="TeamAwards#processingTimeoutAction"/>
+<ConfigurableProperty uri="TeamAwards#wlmPolicy"/>
+<ConfigurableProperty uri="TeamAwards#commitCount"/>
+<ConfigurableProperty uri="TeamAwards#commitInterval"/>
+<ConfigurableProperty uri="TeamAwards#coordinatedTransaction"/>
+<ConfigurableProperty uri="TeamAwards#consumerPolicySet"/>
+<ConfigurableProperty uri="TeamAwards#providerPolicySet"/>
+<ConfigurableProperty uri="TeamAwards#consumerPolicySetBindings"/>
+<ConfigurableProperty uri="TeamAwards#providerPolicySetBindings"/>
+<ConfigurableProperty uri="TeamAwards#securityProfileName"/>
+<ConfigurableProperty uri="TeamAwards#monitoringProfile"/>
+<ConfigurableProperty uri="TeamAwards#startMode"/>
+<ConfigurableProperty uri="TeamAwards#startInstancesWhenFlowStarts"/>
+<ConfigurableProperty override="C:\Users\FAROOK\OneDrive\Documents\TeamAwards\Employee" uri="TeamAwards#File Input.inputDirectory"/>
+<ConfigurableProperty uri="TeamAwards#File Input.recursiveDirectories"/>
+<ConfigurableProperty override="*.xml" uri="TeamAwards#File Input.filenamePattern"/>
+<ConfigurableProperty uri="TeamAwards#File Input.excludePattern"/>
+<ConfigurableProperty uri="TeamAwards#File Input.messageCodedCharSetIdProperty"/>
+<ConfigurableProperty uri="TeamAwards#File Input.messageEncodingProperty"/>
+<ConfigurableProperty uri="TeamAwards#File Input.waitInterval"/>
+<ConfigurableProperty uri="TeamAwards#File Input.retryThreshold"/>
+<ConfigurableProperty uri="TeamAwards#File Input.shortRetryInterval"/>
+<ConfigurableProperty uri="TeamAwards#File Input.longRetryInterval"/>
+<ConfigurableProperty uri="TeamAwards#File Input.customDelimiter"/>
+<ConfigurableProperty uri="TeamAwards#File Input.validateMaster"/>
+<ConfigurableProperty uri="TeamAwards#File Input.fileFtp"/>
+<ConfigurableProperty uri="TeamAwards#File Input.remoteTransferType"/>
+<ConfigurableProperty uri="TeamAwards#File Input.fileFtpServer"/>
+<ConfigurableProperty uri="TeamAwards#File Input.fileFtpUser"/>
+<ConfigurableProperty uri="TeamAwards#File Input.fileFtpDirectory"/>
+<ConfigurableProperty uri="TeamAwards#File Input.componentLevel"/>
+<ConfigurableProperty uri="TeamAwards#File Input.additionalInstances"/>
+<ConfigurableProperty override="TEAMAWARDS.ERROR" uri="TeamAwards#MQ Output.queueName"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.connection"/>
+<ConfigurableProperty override="TeamAwards" uri="TeamAwards#MQ Output.destinationQueueManagerName"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.queueManagerHostname"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.listenerPortNumber"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.channelName"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.securityIdentity"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.useSSL"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.SSLPeerName"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.SSLCipherSpec"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.queueManagerName"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.replyToQMgr"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.replyToQ"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.validateMaster"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.securityProfileName"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.policyUrl"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.AddRequestToGroup"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.GroupRequestFolderName"/>
+<ConfigurableProperty uri="TeamAwards#MQ Output.GroupRequestTimeout"/>
+<ConfigurableProperty override="EMPDB" uri="TeamAwards#Compute2.dataSource"/>
+<ConfigurableProperty uri="TeamAwards#Compute2.connectDatasourceBeforeFlowStarts"/>
+<ConfigurableProperty uri="TeamAwards#Compute2.validateMaster"/>
+<ConfigurableProperty override="C:\Users\FAROOK\OneDrive\Documents\TeamAwards" uri="TeamAwards#File Output1.outputDirectory"/>
+<ConfigurableProperty override="TRA-status.log" uri="TeamAwards#File Output1.outputFilename"/>
+<ConfigurableProperty uri="TeamAwards#File Output1.requestDirectoryLocation"/>
+<ConfigurableProperty uri="TeamAwards#File Output1.requestNameLocation"/>
+<ConfigurableProperty uri="TeamAwards#File Output1.recordDelimiter"/>
+<ConfigurableProperty uri="TeamAwards#File Output1.customDelimiter"/>
+<ConfigurableProperty uri="TeamAwards#File Output1.validateMaster"/>
+<ConfigurableProperty uri="TeamAwards#File Output1.fileFtp"/>
+<ConfigurableProperty uri="TeamAwards#File Output1.remoteTransferType"/>
+<ConfigurableProperty uri="TeamAwards#File Output1.fileFtpServer"/>
+<ConfigurableProperty uri="TeamAwards#File Output1.fileFtpUser"/>
+<ConfigurableProperty uri="TeamAwards#File Output1.fileFtpDirectory"/>
+</CompiledMessageFlow>
+</Broker>

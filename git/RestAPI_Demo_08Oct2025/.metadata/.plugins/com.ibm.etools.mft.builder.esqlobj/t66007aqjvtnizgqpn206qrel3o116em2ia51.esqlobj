@@ -1,0 +1,13 @@
+CREATE PROCEDURE UPDATERECORD(IN ref REFERENCE, IN id CHARACTER)
+	BEGIN
+		    INSERT INTO Database.employee (
+		      employeeId,
+		      Name,
+		      Department
+		    )
+		    VALUES (
+		      ref.EmployeeId,
+		      ref.Name,
+		      ref.Department
+		    );		
+		    END;

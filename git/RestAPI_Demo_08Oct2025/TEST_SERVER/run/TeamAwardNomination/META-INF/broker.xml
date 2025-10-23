@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><Broker>
+<CompiledApplication>
+<ConfigurableProperty uri="startMode"/>
+</CompiledApplication>
+<CompiledMessageFlow name="TeamAwardsNominate">
+<ConfigurableProperty uri="TeamAwardsNominate#additionalInstances"/>
+<ConfigurableProperty uri="TeamAwardsNominate#notificationThresholdMsgsPerSec"/>
+<ConfigurableProperty uri="TeamAwardsNominate#maximumRateMsgsPerSec"/>
+<ConfigurableProperty uri="TeamAwardsNominate#processingTimeoutSec"/>
+<ConfigurableProperty uri="TeamAwardsNominate#processingTimeoutAction"/>
+<ConfigurableProperty uri="TeamAwardsNominate#wlmPolicy"/>
+<ConfigurableProperty uri="TeamAwardsNominate#commitCount"/>
+<ConfigurableProperty uri="TeamAwardsNominate#commitInterval"/>
+<ConfigurableProperty uri="TeamAwardsNominate#coordinatedTransaction"/>
+<ConfigurableProperty uri="TeamAwardsNominate#consumerPolicySet"/>
+<ConfigurableProperty uri="TeamAwardsNominate#providerPolicySet"/>
+<ConfigurableProperty uri="TeamAwardsNominate#consumerPolicySetBindings"/>
+<ConfigurableProperty uri="TeamAwardsNominate#providerPolicySetBindings"/>
+<ConfigurableProperty uri="TeamAwardsNominate#securityProfileName"/>
+<ConfigurableProperty uri="TeamAwardsNominate#monitoringProfile"/>
+<ConfigurableProperty uri="TeamAwardsNominate#startMode"/>
+<ConfigurableProperty uri="TeamAwardsNominate#startInstancesWhenFlowStarts"/>
+<ConfigurableProperty override="DailyTrigger" uri="TeamAwardsNominate#Timeout Notification.uniqueIdentifier"/>
+<ConfigurableProperty override="84600" uri="TeamAwardsNominate#Timeout Notification.timeoutInterval"/>
+<ConfigurableProperty uri="TeamAwardsNominate#Timeout Notification.validateMaster"/>
+<ConfigurableProperty override="EMPDB" uri="TeamAwardsNominate#Compute.dataSource"/>
+<ConfigurableProperty uri="TeamAwardsNominate#Compute.connectDatasourceBeforeFlowStarts"/>
+<ConfigurableProperty uri="TeamAwardsNominate#Compute.validateMaster"/>
+<ConfigurableProperty override="C:\Users\FAROOK\OneDrive\Documents\TeamAwards" uri="TeamAwardsNominate#File Output.outputDirectory"/>
+<ConfigurableProperty override="TeamAwardsNominate_*.csv" uri="TeamAwardsNominate#File Output.outputFilename"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output.requestDirectoryLocation"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output.requestNameLocation"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output.recordDelimiter"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output.customDelimiter"/>
+<ConfigurableProperty override="none" uri="TeamAwardsNominate#File Output.validateMaster"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output.fileFtp"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output.remoteTransferType"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output.fileFtpServer"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output.fileFtpUser"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output.fileFtpDirectory"/>
+<ConfigurableProperty override="TEAMAWARDS.ERROR" uri="TeamAwardsNominate#MQ Output.queueName"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.connection"/>
+<ConfigurableProperty override="TEAMAWARDS" uri="TeamAwardsNominate#MQ Output.destinationQueueManagerName"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.queueManagerHostname"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.listenerPortNumber"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.channelName"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.securityIdentity"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.useSSL"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.SSLPeerName"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.SSLCipherSpec"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.queueManagerName"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.replyToQMgr"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.replyToQ"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.validateMaster"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.securityProfileName"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.policyUrl"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.AddRequestToGroup"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.GroupRequestFolderName"/>
+<ConfigurableProperty uri="TeamAwardsNominate#MQ Output.GroupRequestTimeout"/>
+<ConfigurableProperty override="C:\Users\FAROOK\OneDrive\Documents\TeamAwards" uri="TeamAwardsNominate#File Output1.outputDirectory"/>
+<ConfigurableProperty override="TeamAwards_Status.log" uri="TeamAwardsNominate#File Output1.outputFilename"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output1.requestDirectoryLocation"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output1.requestNameLocation"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output1.recordDelimiter"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output1.customDelimiter"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output1.validateMaster"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output1.fileFtp"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output1.remoteTransferType"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output1.fileFtpServer"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output1.fileFtpUser"/>
+<ConfigurableProperty uri="TeamAwardsNominate#File Output1.fileFtpDirectory"/>
+</CompiledMessageFlow>
+</Broker>

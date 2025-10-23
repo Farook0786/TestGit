@@ -1,0 +1,110 @@
+CREATE COMPUTE MODULE TeamAwards_Compute2
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		 CALL CopyMessageHeaders();
+		-- CALL CopyEntireMessage();
+		DECLARE traRef REFERENCE TO InputRoot.XMLNSC.Employees.Employee[1];
+		--DECLARE Status CHARACTER ;
+		DECLARE CR CHAR CAST(CAST('X''0A''' AS BLOB) AS CHAR CCSID 1208);
+		
+		DECLARE INSERTCOUNT, UPDATECOUNT INTEGER 0;
+		
+		
+		CALL LogMSG(' Started processing file = ' || InputLocalEnvironment.File.Name );
+		
+		WHILE LASTMOVE(traRef) DO
+		  BEGIN
+		  		
+	--	SET OutputRoot.JSON.Data.Status = Select emp.employeeId, emp.Status from Database.employee as emp;
+		  END;
+		  IF (LENGTH(traRef.EmployeeId) > 0) THEN
+		  	IF STARTSWITH(traRef, '4') THEN
+		  		SET traRef.EmployeeId = '00' || traRef.EmployeeId;
+		  		
+		  	END IF;
+		  	SET Environment.Variables.emp[] = SELECT emp.EmployeeId FROM Database.employee as emp where emp.EmployeeId = traRef.EmployeeId;
+		  	
+		  	IF (Environment.Variables.emp[1].Id IS NULL) THEN
+		  		CALL INSERTRECORD(traRef);
+		  		SET INSERTCOUNT = INSERTCOUNT + 1;
+		  	ELSE
+		  		CALL UPDATERECORD(Environment.Variables.emp[1].Id, traRef);
+		  		SET UPDATECOUNT = UPDATECOUNT + 1;
+		  	END IF;
+		  	IF MOD ((INSERTCOUNT+UPDATECOUNT), 5) = 0 THEN
+		  		CALL LogMSG('Processing ... records =' || CAST((INSERTCOUNT+UPDATECOUNT) as CHARACTER));
+		  	END IF;	  		
+		  ELSE
+		  	Call LogMSG('[ERROR] Employee ID is not valid.....Skipping this record !');
+		  END IF;
+		 
+		  MOVE traRef NEXTSIBLING REPEAT TYPE NAME;
+		 END WHILE;
+		 CALL LogMSG('end processing file = ' || InputLocalEnvironment.File.Name || ' Records Inserted = ' || CAST((INSERTCOUNT) AS CHARACTER) || ' , Records Updated = ' || CAST((UPDATECOUNT)AS CHARACTER));
+		SET OutputRoot.JSON.Data.Result = 'Data has been successfuly processed';
+		END;
+		
+		
+		
+	CREATE PROCEDURE INSERTRECORD(IN ref REFERENCE)
+	BEGIN
+		DECLARE CurTimeStamp CHARACTER CAST(CURRENT_TIMESTAMP AS CHARACTER FORMAT 'yyyy-mm-dd.HH.mm.ss');
+		    INSERT INTO Database.employee (
+		      employeeId,
+		      Name,
+		      Department,
+		      Status,
+		      Id,
+		      CreatedAt,
+		      UpdatedAt
+		    )
+		    VALUES (
+		      ref.EmployeeId,
+		      ref.Name,
+		      ref.Department,
+		      'inserted',
+		      UUIDASCHAR,
+		      CurTimeStamp,
+		      CurTimeStamp
+		    );		
+	END;
+	
+	CREATE PROCEDURE UPDATERECORD(IN id CHARACTER, IN ref REFERENCE)
+	BEGIN
+		DECLARE CurTimeStamp CHARACTER CAST(CURRENT_TIMESTAMP AS CHARACTER FORMAT 'yyyy-mm-dd.HH.mm.ss');
+		    Update Database.employee as emp
+		    SET
+		      employeeId = ref.EmployeeId,
+		      Name = ref.Name,
+		      Department =ref.Department,
+		      Status = 'Updated',
+		      CreatedAt = CurTimeStamp,
+		      UpdatedAt = CurTimeStamp
+		    Where emp.id = id;		
+		    END;
+	
+    CREATE PROCEDURE LogMSG(In msg CHARACTER) BEGIN
+    	CALL CopyMessageHeaders();
+    	DECLARE CurTimeStamp CHARACTER CAST(CURRENT_TIMESTAMP AS CHARACTER FORMAT 'yyyy-mm-dd.HH.mm.ss');
+    	SET OutputRoot.BLOB.BLOB = CAST (' [ ' || CurTimeStamp || ' [ Employee DATA ] ' || msg AS BLOB CCSID InputRoot.Properties.CodedCharSetId);
+    	PROPAGATE TO LABEL 'LOG';
+    	
+    	END;
+    	
+    	
+    	
+	CREATE PROCEDURE CopyMessageHeaders() BEGIN
+		DECLARE I INTEGER 1;
+		DECLARE J INTEGER;
+		SET J = CARDINALITY(InputRoot.*[]);
+		WHILE I < J DO
+			SET OutputRoot.*[I] = InputRoot.*[I];
+			SET I = I + 1;
+		END WHILE;
+	END;
+
+	CREATE PROCEDURE CopyEntireMessage() BEGIN
+		SET OutputRoot = InputRoot;
+	END;
+	
+END MODULE;
